@@ -52,7 +52,7 @@ If the application is not multi-lingual or you do not want to use resource file,
 
 The last parameter of the Attribute is an array of operations. The property would be validate against these array of operations. 
 
-`How to Validate the DTO?`
+### How to Validate the DTO?
 
 First, create the instance of DTO class and fill data. 
 
@@ -63,38 +63,38 @@ Now pass the object of DTO class to the validator, it will return **ValidationRe
 The **ValidationResult** object contain **IsValid** and **List<Message>**. If the DTO object pass all validation rule, then the **IsValid** would be True and **List<Message>** would be empty. In case, the DTO object fails the validation, **IsValid** would be false and the **List<Message>** contain validation message to display.
 
 
-`var employeeEntity = new ValidationEntity();`
-`employeeEntity.EmpID = Guid.NewGuid();`
-`employeeEntity.Name = txtName.Text;`
-`employeeEntity.Address = txtAddress.Text;`
-`employeeEntity.Phone = txtPhone.Text;`
-`employeeEntity.EMail = txtEMail.Text;`
+`var employeeEntity = new ValidationEntity();`                                          
+`employeeEntity.EmpID = Guid.NewGuid();`                                            
+`employeeEntity.Name = txtName.Text;`                                                       
+`employeeEntity.Address = txtAddress.Text;`                                                     
+`employeeEntity.Phone = txtPhone.Text;`                                                  
+`employeeEntity.EMail = txtEMail.Text;`                                                         
 
-` //Set Add operation`
- `employeeEntity.ValidateOperation = ValidateOperations.Add;`
+` //Set Add operation`                                                                  
+ `employeeEntity.ValidateOperation = ValidateOperations.Add;`                                       
 
- `try`
- `{`
- `var validateResult = AFValidator.DataValidation(employeeEntity);`
- `if (validateResult.IsValid)`
- `{`
+ `try`                                                                                             
+ `{`                                                                                           
+ `var validateResult = AFValidator.DataValidation(employeeEntity);`                                     
+ `if (validateResult.IsValid)`                                                                          
+ `{`                                                                                             
  
- `var dataAccessLayer = new ValidationDemoDAL();`
- `var result = dataAccessLayer .AddEmployee(employeeEntity);`
+ `var dataAccessLayer = new ValidationDemoDAL();`                                                      
+ `var result = dataAccessLayer .AddEmployee(employeeEntity);`                                           
   
- `if (result.IsValid)`
- `{`
- `lblMessage.Text = "Record added successfuly";`
- `}`
-`}`
-`else`
-`{`
- `lblMessage.ForeColor = Color.Red;`
- `foreach (var msg in result.Message)`
- `lblMessage.Text += msg + "<br/>";`
-`}`
-`}`
-`catch (Exception ex){}`
+ `if (result.IsValid)`                                                                                
+ `{`                                                                                                  
+ `lblMessage.Text = "Record added successfuly";`                                                               
+ `}`                                                                                                
+`}`                                                                                                   
+`else`                                                                                             
+`{`                                                                                                           
+ `lblMessage.ForeColor = Color.Red;`                                                                        
+ `foreach (var msg in result.Message)`                                                              
+ `lblMessage.Text += msg + "<br/>";`                                                             
+`}`                                                                                    
+`}`                                                                                                        
+`catch (Exception ex){}`                                                                           
 
 The framework support below validation Attributes.
 
