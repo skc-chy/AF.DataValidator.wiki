@@ -11,7 +11,7 @@ The framework also support multi-lingual validation message.
 
 ## Step by Step implementation guide of AF.DataValidator
 
-Open Visual Studio and create new Webform project. 
+Open Visual Studio and create new Console project. 
 
 Now, go to nuget package manager and install package AF.DataValidator. 
 
