@@ -65,10 +65,10 @@ The **ValidationResult** object contain **IsValid** and **List<Message>**. If th
 
 `var employeeEntity = new ValidationEntity();`                                          
 `employeeEntity.EmpID = Guid.NewGuid();`                                            
-`employeeEntity.Name = txtName.Text;`                                                       
-`employeeEntity.Address = txtAddress.Text;`                                                     
-`employeeEntity.Phone = txtPhone.Text;`                                                  
-`employeeEntity.EMail = txtEMail.Text;`                                                         
+`employeeEntity.Name = 'Employee Name';`                                                       
+`employeeEntity.Address = 'Employee Address';`                                                     
+`employeeEntity.Phone = 'Employee Phone';`                                                  
+`employeeEntity.EMail = 'Employee Email';`                                                         
 
 ` //Set Add operation`                                                                  
  `employeeEntity.ValidateOperation = ValidateOperations.Add;`                                       
@@ -84,14 +84,13 @@ The **ValidationResult** object contain **IsValid** and **List<Message>**. If th
   
  `if (result.IsValid)`                                                                                
  `{`                                                                                                  
- `lblMessage.Text = "Record added successfuly";`                                                               
+ `Console.WriteLine("Record added successfuly");`                                                               
  `}`                                                                                                
 `}`                                                                                                   
 `else`                                                                                             
-`{`                                                                                                           
- `lblMessage.ForeColor = Color.Red;`                                                                        
+`{`                                                                                                                                                                                
  `foreach (var msg in result.Message)`                                                              
- `lblMessage.Text += msg + "<br/>";`                                                             
+ `Console.WriteLine(msg);`                                                             
 `}`                                                                                    
 `}`                                                                                                        
 `catch (Exception ex){}`                                                                           
